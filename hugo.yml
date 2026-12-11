@@ -17,7 +17,6 @@ minify:
 outputs:
   home:
     - HTML
-    - RSS
     - JSON
 
 languages:
@@ -30,7 +29,6 @@ params:
   title: Tom Bowyer
   description: "Tom Bower - Software developer"
   keywords: [Portfolio]
-  author: Tom Bowyer
   DateFormat: "January 2, 2006"
   defaultTheme: dark # dark, light
   disableThemeToggle: true
