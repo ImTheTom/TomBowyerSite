@@ -37,7 +37,7 @@ params:
   author: Tom Bowyer
   description: "Tom Bowyer - Software developer"
   keywords: [Portfolio]
-  images: ["images/og-avatar.png"]
+  images: ["images/og-card.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: dark # dark, light, auto
   disableThemeToggle: true
@@ -51,7 +51,7 @@ params:
   ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
   disableSpecial1stPost: false
-  disableScrollToTop: false
+  disableScrollToTop: true
   comments: false
   hideMeta: false
   hideSummary: false
