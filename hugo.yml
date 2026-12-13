@@ -1,7 +1,10 @@
-baseURL: "https://tombowyer.com"
+baseURL: "https://tombowyer.com/"
 title: Tom Bowyer
-paginate: 5
 theme: PaperMod
+timeZone: "Australia/Brisbane"
+
+pagination:
+  pagerSize: 5
 
 disableKinds: ["taxonomy", "term"]
 
@@ -17,23 +20,30 @@ minify:
 outputs:
   home:
     - HTML
-    - JSON
 
+defaultContentLanguage: en
 languages:
   en:
-    languageName: "English"
+    label: "English"
+    locale: "en-AU"
+    direction: "ltr"
     weight: 1
 
+markup:
+  highlight:
+    noClasses: false
+
 params:
-  env: production
-  title: Tom Bowyer
-  description: "Tom Bower - Software developer"
+  author: Tom Bowyer
+  description: "Tom Bowyer - Software developer"
   keywords: [Portfolio]
+  images: ["images/og-avatar.png"]
   DateFormat: "January 2, 2006"
-  defaultTheme: dark # dark, light
+  defaultTheme: dark # dark, light, auto
   disableThemeToggle: true
-  search: true
-  search_minify: false
+
+  schema:
+    publisherType: Person
 
   ShowReadingTime: false
   ShowShareButtons: false
@@ -43,10 +53,10 @@ params:
   disableSpecial1stPost: false
   disableScrollToTop: false
   comments: false
-  hidemeta: false
+  hideMeta: false
   hideSummary: false
-  showtoc: false
-  tocopen: false
+  ShowToc: false
+  TocOpen: false
 
   label:
     text: "Home"
@@ -56,25 +66,16 @@ params:
     enabled: true # needs to be explicitly set
     title: Tom Bowyer
     subtitle: "I like computers."
-    imageUrl: "https://avatars.githubusercontent.com/u/24668318?v=4"
+    imageUrl: "images/avatar.png"
     imageWidth: 120
     imageHeight: 120
-    imageTitle: Myself
+    imageTitle: Tom Bowyer
 
   socialIcons:
     - name: linkedin
       url: "https://www.linkedin.com/in/tom-bowyer"
     - name: github
       url: "https://github.com/ImTheTom"
-
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 1000
-    threshold: 0.4
-    minMatchCharLength: 0
-    keys: ["title", "permalink", "summary", "content"]
 
   cover:
     hidden: true # hide everywhere but not in structured data
