@@ -9,9 +9,17 @@ pagination:
 disableKinds: ["taxonomy", "term"]
 
 enableRobotsTXT: true
+enableGitInfo: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
+
+frontmatter:
+  lastmod:
+    - ":git"
+    - "lastmod"
+    - "date"
+    - ":fileModTime"
 
 minify:
   disableXML: true
@@ -36,7 +44,6 @@ markup:
 params:
   author: Tom Bowyer
   description: "Tom Bowyer - Software developer"
-  keywords: [Portfolio]
   images: ["images/og-card.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: dark # dark, light, auto
