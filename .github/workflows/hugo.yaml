@@ -96,14 +96,12 @@ jobs:
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           echo "Building the project..."
-          args=(--gc --minify --cacheDir "${{ runner.temp }}/.cache/hugo")
-          if [[ -n "${PAGES_BASE_URL}" ]]; then
-            args+=(--baseURL "${PAGES_BASE_URL}/")
-          fi
-          hugo build "${args[@]}"
+          hugo build \
+            --gc \
+            --minify \
+            --cacheDir "${{ runner.temp }}/.cache/hugo"
 
       - name: Cache save
         if: steps.cache-restore.outputs.cache-hit != 'true'
