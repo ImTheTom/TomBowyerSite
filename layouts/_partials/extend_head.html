@@ -1,7 +1,4 @@
 <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
-{{- if eq .Kind "404" }}
-<meta name="robots" content="noindex, nofollow">
-{{- end }}
 {{- if (or hugo.IsProduction (eq site.Params.env "production")) | and .IsHome }}
 {{- $website := dict
   "@context" "https://schema.org"

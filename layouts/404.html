@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+{{- $theme := site.Params.defaultTheme | default "auto" }}
+{{- if eq $theme "dark" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="dark">
+{{- else if eq $theme "light" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="light">
+{{- else }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="auto">
+{{- end }}
+
+<head>
+    {{- $head := partial "head.html" . }}
+    {{- replace $head `<meta name="robots" content="index, follow">` `<meta name="robots" content="noindex, nofollow">` 1 | safeHTML }}
+</head>
+
+<body class="list" id="top">
+    {{ partialCached "header.html" . .Page -}}
+    <main class="main">
+        <div class="not-found">404</div>
+    </main>
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+
+</html>
