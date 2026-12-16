@@ -100,6 +100,8 @@ jobs:
 
           not_found_html = (public / "404.html").read_text(encoding="utf-8")
           assert 'content="noindex, nofollow"' in not_found_html, "404 page missing noindex, nofollow"
+          assert 'content="index, follow"' not in not_found_html, "404 page unexpectedly contains index, follow"
+          assert len(re.findall(r'<meta\b[^>]*name=["\']?robots["\']?', not_found_html, re.I)) == 1, "404 page should have exactly one robots meta tag"
 
           print("Build output verification passed.")
           PY
